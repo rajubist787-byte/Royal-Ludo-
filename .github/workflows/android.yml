@@ -28,8 +28,7 @@ jobs:
       - name: Accept SDK licenses & build debug APK
         run: |
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          chmod +x ./gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
